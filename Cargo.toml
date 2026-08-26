@@ -1,0 +1,34 @@
+[package]
+name = "mini-mm"
+version = "0.1.0"
+edition = "2021"
+description = "Minimal Rust-accelerated image preprocessing for Python, modeled on sglang-mm"
+
+# Dual artifact, mirroring rust/sglang-mm:
+# - cdylib: the PyO3 module mini_mm._core (feature `python`, built by maturin)
+# - rlib: the pure-Rust core for Rust-only consumers / tests
+[lib]
+name = "mini_mm_core"
+crate-type = ["cdylib", "rlib"]
+
+[features]
+default = []
+python = ["dep:pyo3", "dep:numpy"]
+parallel = ["dep:rayon"]
+
+[dependencies]
+base64 = "0.22"
+blake3 = "1"
+image = { version = "0.25", default-features = false, features = [
+    "jpeg",
+    "png",
+    "webp",
+    "gif",
+    "bmp",
+] }
+numpy = { version = "0.29", optional = true }
+pyo3 = { version = "0.29", optional = true, features = ["extension-module"] }
+rayon = { version = "1.10", optional = true }
+ureq = { version = "2", default-features = false, features = ["tls", "gzip"] }
+
+[dev-dependencies]

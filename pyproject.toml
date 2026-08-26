@@ -1,0 +1,18 @@
+[build-system]
+requires = ["maturin>=1.0,<2.0"]
+build-backend = "maturin"
+
+[project]
+name = "mini-mm"
+version = "0.1.0"
+description = "Minimal Rust-accelerated image preprocessing for Python (sglang-mm learning model)"
+requires-python = ">=3.9"
+dependencies = ["numpy", "pillow"]
+
+# Mirrors how sglang packages sglang-mm: the crate's lib name is
+# mini_mm_core, but maturin renames the artifact to the import path
+# mini_mm._core — same trick as sglang's setuptools-rust target rename.
+[tool.maturin]
+python-source = "python"
+module-name = "mini_mm._core"
+features = ["python", "parallel"]
